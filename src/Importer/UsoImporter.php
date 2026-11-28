@@ -107,18 +107,61 @@ class UsoImporter
         $this->validarInsumo($uso["insumos"][0], $uso["motivo_baja"], $index);
 
         $motivo = $uso["motivo_baja"];
+        $tipoDestino = $uso["tipo_destino_apoyo"] ?? null;
+        $unidadDestino = $uso["unidad_destino"] ?? "";
+        $otraDependencia = trim($uso["otra_dependencia"] ?? "");
 
         if ($motivo === "APOYO ECMB") {
-            if (empty($uso["unidad_destino"])) {
-                throw new InvalidArgumentException("Uso {$index}: APOYO ECMB requiere unidad_destino.");
+
+            if (!in_array($tipoDestino, ["UNIDAD", "AREA_INTERNA"], true)) {
+                throw new InvalidArgumentException(
+                    "Uso {$index}: tipo_destino_apoyo no válido."
+                );
             }
 
-            if ($uso["unidad_destino"] === $uso["unidad_baja"]) {
-                throw new InvalidArgumentException("Uso {$index}: origen y destino del apoyo no pueden ser iguales.");
+            if ($tipoDestino === "UNIDAD") {
+
+                if (empty($unidadDestino)) {
+                    throw new InvalidArgumentException(
+                        "Uso {$index}: el apoyo requiere unidad_destino."
+                    );
+                }
+
+                if ($unidadDestino === $uso["unidad_baja"]) {
+                    throw new InvalidArgumentException(
+                        "Uso {$index}: origen y destino no pueden ser iguales."
+                    );
+                }
+
+                if ($otraDependencia !== "") {
+                    throw new InvalidArgumentException(
+                        "Uso {$index}: el apoyo a una unidad no debe tener otra_dependencia."
+                    );
+                }
+            } else {
+
+                if ($unidadDestino !== $uso["unidad_baja"]) {
+                    throw new InvalidArgumentException(
+                        "Uso {$index}: la unidad destino debe coincidir con el origen."
+                    );
+                }
+
+                if ($otraDependencia === "" || mb_strlen($otraDependencia) > 150) {
+                    throw new InvalidArgumentException(
+                        "Uso {$index}: debe especificar un área interna válida."
+                    );
+                }
             }
         } else {
-            if (!empty($uso["unidad_destino"])) {
-                throw new InvalidArgumentException("Uso {$index}: {$motivo} no debe tener unidad_destino.");
+
+            if (
+                !empty($unidadDestino) ||
+                $tipoDestino !== null ||
+                $otraDependencia !== ""
+            ) {
+                throw new InvalidArgumentException(
+                    "Uso {$index}: {$motivo} no debe tener información de destino."
+                );
             }
         }
     }
@@ -207,10 +250,22 @@ class UsoImporter
             }
 
             if ($motivo === "APOYO ECMB") {
-                $destino = $uso["unidad_destino"];
+
+                $tipoDestino = $uso["tipo_destino_apoyo"];
+
+                if ($tipoDestino === "UNIDAD") {
+                    $destino = "UNIDAD|" . $uso["unidad_destino"];
+                } else {
+                    $destino = "AREA_INTERNA|" . mb_strtolower(
+                        trim($uso["otra_dependencia"]),
+                        "UTF-8"
+                    );
+                }
 
                 if (in_array($destino, $destinosApoyo, true)) {
-                    throw new InvalidArgumentException("El destino '{$destino}' aparece más de una vez como APOYO ECMB.");
+                    throw new InvalidArgumentException(
+                        "El destino '{$destino}' aparece más de una vez como APOYO ECMB."
+                    );
                 }
 
                 $destinosApoyo[] = $destino;
@@ -230,6 +285,14 @@ class UsoImporter
                 b.motivo_baja,
                 b.unidad_baja,
                 b.unidad_destino,
+                b.tipo_destino_apoyo,
+                b.otra_dependencia,
+                ae.id AS id_apoyo,
+                ae.estado AS estado_apoyo,
+                ae.folio_nota_recepcion,
+                ae.enlace_nota_recepcion,
+                ae.usuario_respuesta,
+                ae.fecha_respuesta,
                 b.usuario_registro_baja,
                 b.fecha_registro_baja,
                 b.datetime_inicio,
@@ -241,6 +304,8 @@ class UsoImporter
             FROM bajas b
             INNER JOIN bajas_mx bmx
                 ON bmx.id_bajas = b.id
+            LEFT JOIN apoyos_ecmb ae
+                ON ae.id_baja = b.id
             WHERE b.unidad_baja = :unidad_baja
                 AND bmx.clave = :clave
                 AND bmx.lote = :lote
@@ -259,11 +324,30 @@ class UsoImporter
         ];
 
         if ($uso["motivo_baja"] === "APOYO ECMB") {
-            $sql .= " AND b.unidad_destino = :unidad_destino";
+            $sql .= "
+                AND b.tipo_destino_apoyo = :tipo_destino_apoyo
+                AND b.unidad_destino = :unidad_destino
+            ";
 
+            $params["tipo_destino_apoyo"] = $uso["tipo_destino_apoyo"];
             $params["unidad_destino"] = $uso["unidad_destino"];
+
+            if ($uso["tipo_destino_apoyo"] === "AREA_INTERNA") {
+
+                $sql .= "
+                    AND LOWER(TRIM(b.otra_dependencia)) = :otra_dependencia
+                ";
+
+                $params["otra_dependencia"] = mb_strtolower(
+                    trim($uso["otra_dependencia"]),
+                    "UTF-8"
+                );
+            }
         } else {
-            $sql .= " AND b.unidad_Destino IS NULL";
+            $sql .= "
+                AND (b.unidad_destino IS NULL OR b.unidad_destino = '')
+                AND b.tipo_destino_apoyo IS NULL
+            ";
         }
 
         $sql .= " LIMIT 1";
@@ -280,6 +364,64 @@ class UsoImporter
     {
         $destinoExistente = $existente["unidad_destino"] ?: null;
         $destinoJson = !empty($uso["unidad_destino"]) ? $uso["unidad_destino"] : null;
+
+        $tipoDestinoExistente = $existente["tipo_destino_apoyo"] ?? null;
+        $tipoDestinoJson = $uso["tipo_destino_apoyo"] ?? null;
+
+        if ($tipoDestinoExistente !== $tipoDestinoJson) {
+            return false;
+        }
+
+        $areaExistente = mb_strtolower(
+            trim($existente["otra_dependencia"] ?? ""),
+            "UTF-8"
+        );
+
+        $areaJson = mb_strtolower(
+            trim($uso["otra_dependencia"] ?? ""),
+            "UTF-8"
+        );
+
+        if ($areaExistente !== $areaJson) {
+            return false;
+        }
+
+        if (
+            $uso["motivo_baja"] === "APOYO ECMB" &&
+            $tipoDestinoJson === "UNIDAD"
+        ) {
+            if (
+                empty($existente["id_apoyo"]) ||
+                $existente["estado_apoyo"] !== "ACEPTADO"
+            ) {
+                return false;
+            }
+
+            $camposRespuesta = [
+                "folio_nota_recepcion",
+                "enlace_nota_recepcion",
+                "usuario_respuesta",
+                "fecha_respuesta"
+            ];
+
+            foreach ($camposRespuesta as $campo) {
+
+                // Si el JSON no proporciona el dato histórico,
+                // no lo utilizamos para detectar conflictos.
+                if (!isset($uso[$campo])) {
+                    continue;
+                }
+
+                if (
+                    (string) ($existente[$campo] ?? "") !==
+                    (string) $uso[$campo]
+                ) {
+                    return false;
+                }
+            }
+        } elseif (!empty($existente["id_apoyo"])) {
+            return false;
+        }
 
         return $existente['fecha_baja'] === $uso['fecha_baja'] &&
             $existente['motivo_baja'] === $uso['motivo_baja'] &&
@@ -367,7 +509,12 @@ class UsoImporter
 
     private function crearBaja(array $uso, string $folio): int
     {
-        $unidadDestino = !empty($uso["unidad_destino"]) ? $uso["unidad_destino"] : "";
+        $unidadDestino = $uso["unidad_destino"] ?? "";
+        $tipoDestino = $uso["tipo_destino_apoyo"] ?? null;
+
+        $otraDependencia = $tipoDestino === "AREA_INTERNA"
+            ? trim($uso["otra_dependencia"])
+            : null;
 
         $sql = "
             INSERT INTO bajas (
@@ -376,6 +523,7 @@ class UsoImporter
                 motivo_baja,
                 unidad_baja,
                 unidad_destino,
+                tipo_destino_apoyo,
                 otra_dependencia,
                 responsable,
                 datetime_inicio,
@@ -395,7 +543,8 @@ class UsoImporter
                 :motivo_baja,
                 :unidad_baja,
                 :unidad_destino,
-                NULL,
+                :tipo_destino_apoyo,
+                :otra_dependencia,
                 NULL,
                 :datetime_inicio,
                 :datetime_termino,
@@ -418,6 +567,8 @@ class UsoImporter
             "motivo_baja" => $uso["motivo_baja"],
             "unidad_baja" => $uso["unidad_baja"],
             "unidad_destino" => $unidadDestino,
+            "tipo_destino_apoyo" => $tipoDestino,
+            "otra_dependencia" => $otraDependencia,
             "datetime_inicio" => $uso["datetime_inicio"],
             "datetime_termino" => $uso["datetime_termino"],
             "usuario_registro_baja" => $uso["usuario_registro_baja"],
@@ -457,6 +608,47 @@ class UsoImporter
         ]);
     }
 
+    private function registrarApoyoAceptado(
+        int $idBaja,
+        int $idInventarioOrigen,
+        array $uso
+    ): void {
+        $sql = "
+        INSERT INTO apoyos_ecmb (
+            id_baja,
+            id_inventario_origen,
+            estado,
+            usuario_respuesta,
+            fecha_respuesta,
+            folio_nota_recepcion,
+            enlace_nota_recepcion,
+            fecha_creacion
+        )
+        VALUES (
+            :id_baja,
+            :id_inventario_origen,
+            'ACEPTADO',
+            :usuario_respuesta,
+            :fecha_respuesta,
+            :folio_nota_recepcion,
+            :enlace_nota_recepcion,
+            :fecha_creacion
+        )
+    ";
+
+        $stmt = $this->db->prepare($sql);
+
+        $stmt->execute([
+            "id_baja" => $idBaja,
+            "id_inventario_origen" => $idInventarioOrigen,
+            "usuario_respuesta" => $uso["usuario_respuesta"] ?? null,
+            "fecha_respuesta" => $uso["fecha_respuesta"] ?? null,
+            "folio_nota_recepcion" => $uso["folio_nota_recepcion"] ?? null,
+            "enlace_nota_recepcion" => $uso["enlace_nota_recepcion"] ?? null,
+            "fecha_creacion" => $uso["fecha_registro_baja"]
+        ]);
+    }
+
     private function descontarInventario(int $idInventario, int $cantidad): void
     {
         $sql = "
@@ -484,7 +676,8 @@ class UsoImporter
         $sql = "
             SELECT
                 id,
-                cantidad
+                cantidad,
+                caducidad
             FROM farmacia_inventario
             WHERE clave = :clave
                 AND unidad = :unidad
@@ -571,6 +764,7 @@ class UsoImporter
 
         $motivo = $uso["motivo_baja"];
         $cantidad = (int) $insumo["cantidad"];
+        $tipoDestino = $uso["tipo_destino_apoyo"] ?? null;
 
         if ($motivo === "SIN USO") {
             $folio = $this->generarFolio($uso);
@@ -584,6 +778,7 @@ class UsoImporter
 
         $inventarioOrigen = $this->obtenerInventarioOrigen($insumo, $uso["unidad_baja"]);
 
+        $idInventarioOrigen = (int) $inventarioOrigen["id"];
         $existencia = (int) $inventarioOrigen["cantidad"];
 
         if ($cantidad > $existencia) {
@@ -600,18 +795,44 @@ class UsoImporter
 
         $this->crearDetalleBaja($idBaja, $insumo);
 
-        $this->descontarInventario((int) $inventarioOrigen["id"], $cantidad);
+        $this->descontarInventario($idInventarioOrigen, $cantidad);
 
+        // UTILIZADOS y DESPERDICIO.
         if ($motivo !== "APOYO ECMB") {
             return;
         }
 
+        // Los apoyos internos sólo descuentan inventario.
+        if ($tipoDestino === "AREA_INTERNA") {
+            return;
+        }
+
+        if ($tipoDestino !== "UNIDAD") {
+            throw new RuntimeException(
+                "El tipo de destino del apoyo no es válido."
+            );
+        }
+
+        // Los apoyos históricos entre unidades se
+        // incorporan directamente al inventario destino.
         $inventarioDestino = $this->obtenerInventarioDestino($insumo, $uso["unidad_destino"]);
 
         if ($inventarioDestino !== null) {
+            if ($inventarioDestino["caducidad"] !== $insumo["caducidad"]) {
+                throw new RuntimeException(
+                    "La caducidad del lote no coincide en destino."
+                );
+            }
+
             $this->aumentarInventario((int) $inventarioDestino["id"], $cantidad);
         } else {
             $this->crearInventarioDestino($uso, $insumo);
+            // Registrar directamente como ACEPTADO.
+            $this->registrarApoyoAceptado(
+                $idBaja,
+                $idInventarioOrigen,
+                $uso
+            );
         }
     }
 
