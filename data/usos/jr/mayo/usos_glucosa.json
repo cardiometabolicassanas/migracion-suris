@@ -24,7 +24,9 @@
       "datetime_termino": "2026-05-31 23:59:59",
       "motivo_baja": "APOYO ECMB",
       "unidad_baja": "GTSSA017562",
-      "unidad_destino": "",
+      "unidad_destino": "GTSSA017562",
+      "tipo_destino_apoyo": "AREA_INTERNA",
+      "otra_dependencia": "Dental",
       "usuario_registro_baja": 51010,
       "fecha_registro_baja": "2026-06-05 12:00:00",
       "insumos": [

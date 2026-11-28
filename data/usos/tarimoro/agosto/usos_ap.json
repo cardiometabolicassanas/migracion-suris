@@ -60,7 +60,11 @@
       "datetime_termino": "2026-08-31 23:59:59",
       "motivo_baja": "APOYO ECMB",
       "unidad_baja": "GTSSA004481",
-      "unidad_destino": "",
+      "unidad_destino": "GTSSA005741",
+      "tipo_destino_apoyo": "UNIDAD",
+      "otra_dependencia": null,
+      "folio_nota_recepcion": null,
+      "enlace_nota_recepcion": null,
       "usuario_registro_baja": 51010,
       "fecha_registro_baja": "2026-09-05 12:00:00",
       "insumos": [

@@ -240,7 +240,9 @@
       "datetime_termino": "2026-09-30 23:59:59",
       "motivo_baja": "APOYO ECMB",
       "unidad_baja": "GTSSA017006",
-      "unidad_destino": "",
+      "unidad_destino": "GTSSA017006",
+      "tipo_destino_apoyo": "AREA_INTERNA",
+      "otra_dependencia": "Salud Reproductiva",
       "usuario_registro_baja": 51010,
       "fecha_registro_baja": "2026-10-05 12:00:00",
       "insumos": [

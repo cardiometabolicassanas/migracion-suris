@@ -385,6 +385,10 @@
       "motivo_baja": "APOYO ECMB",
       "unidad_baja": "GTSSA005555",
       "unidad_destino": "GTSSA017093",
+      "tipo_destino_apoyo": "UNIDAD",
+      "otra_dependencia": null,
+      "folio_nota_recepcion": null,
+      "enlace_nota_recepcion": null,
       "usuario_registro_baja": 51010,
       "fecha_registro_baja": "2026-10-05 12:00:00",
       "insumos": [
