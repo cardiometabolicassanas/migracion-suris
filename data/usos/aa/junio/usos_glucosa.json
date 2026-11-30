@@ -14,7 +14,7 @@
           "clave": "080.889.2533.U",
           "lote": "I2ZIZ2E05",
           "caducidad": "2027-10-19",
-          "cantidad": 290
+          "cantidad": 225
         }
       ]
     },
@@ -32,7 +32,7 @@
           "clave": "080.889.2533.U",
           "lote": "I2ZIZ2E05",
           "caducidad": "2027-10-19",
-          "cantidad": 13
+          "cantidad": 64
         }
       ]
     },
@@ -50,7 +50,7 @@
           "clave": "080.889.2533.U",
           "lote": "I2ZIZ2E05",
           "caducidad": "2027-10-19",
-          "cantidad": 52
+          "cantidad": 46
         }
       ]
     },
@@ -68,7 +68,7 @@
           "clave": "080.889.2533.U",
           "lote": "I2ZIZ2E05",
           "caducidad": "2027-10-19",
-          "cantidad": 65
+          "cantidad": 6
         }
       ]
     },
@@ -86,7 +86,7 @@
           "clave": "080.889.2533.U",
           "lote": "I2ZIZ2E05",
           "caducidad": "2027-10-19",
-          "cantidad": 34
+          "cantidad": 53
         }
       ]
     },
@@ -104,7 +104,7 @@
           "clave": "080.889.2533.U",
           "lote": "I2ZIZ2E05",
           "caducidad": "2027-10-19",
-          "cantidad": 49
+          "cantidad": 20
         }
       ]
     },
@@ -122,7 +122,7 @@
           "clave": "080.889.2533.U",
           "lote": "I2ZIZ2E05",
           "caducidad": "2027-10-19",
-          "cantidad": 23
+          "cantidad": 22
         }
       ]
     },
@@ -140,7 +140,7 @@
           "clave": "080.889.2533.U",
           "lote": "I2ZIZ2E05",
           "caducidad": "2027-10-19",
-          "cantidad": 8
+          "cantidad": 31
         }
       ]
     },
@@ -158,25 +158,7 @@
           "clave": "080.889.2533.U",
           "lote": "I2B1Z2E05",
           "caducidad": "2027-10-21",
-          "cantidad": 285
-        }
-      ]
-    },
-    {
-      "fecha_baja": "2026-07-05",
-      "datetime_inicio": "2026-06-01 00:00:00",
-      "datetime_termino": "2026-06-30 23:59:59",
-      "motivo_baja": "DESPERDICIO",
-      "unidad_baja": "GTSSA000515",
-      "unidad_destino": "",
-      "usuario_registro_baja": 149704,
-      "fecha_registro_baja": "2026-07-05 12:00:00",
-      "insumos": [
-        {
-          "clave": "080.889.2533.U",
-          "lote": "I2B1Z2E05",
-          "caducidad": "2027-10-21",
-          "cantidad": 1
+          "cantidad": 427
         }
       ]
     },
@@ -194,7 +176,7 @@
           "clave": "080.889.2533.U",
           "lote": "I2B1Z2E05",
           "caducidad": "2027-10-21",
-          "cantidad": 24
+          "cantidad": 60
         }
       ]
     },
@@ -212,25 +194,7 @@
           "clave": "080.889.2533.U",
           "lote": "I2B1Z2E05",
           "caducidad": "2027-10-21",
-          "cantidad": 45
-        }
-      ]
-    },
-    {
-      "fecha_baja": "2026-07-05",
-      "datetime_inicio": "2026-06-01 00:00:00",
-      "datetime_termino": "2026-06-30 23:59:59",
-      "motivo_baja": "DESPERDICIO",
-      "unidad_baja": "GTSSA005724",
-      "unidad_destino": "",
-      "usuario_registro_baja": 149704,
-      "fecha_registro_baja": "2026-07-05 12:00:00",
-      "insumos": [
-        {
-          "clave": "080.889.2533.U",
-          "lote": "I2B1Z2E05",
-          "caducidad": "2027-10-21",
-          "cantidad": 4
+          "cantidad": 47
         }
       ]
     },
@@ -240,6 +204,24 @@
       "datetime_termino": "2026-06-30 23:59:59",
       "motivo_baja": "UTILIZADOS",
       "unidad_baja": "GTSSA005386",
+      "unidad_destino": "",
+      "usuario_registro_baja": 149704,
+      "fecha_registro_baja": "2026-07-05 12:00:00",
+      "insumos": [
+        {
+          "clave": "080.889.2533.U",
+          "lote": "I2B1Z2E05",
+          "caducidad": "2027-10-21",
+          "cantidad": 23
+        }
+      ]
+    },
+    {
+      "fecha_baja": "2026-07-05",
+      "datetime_inicio": "2026-06-01 00:00:00",
+      "datetime_termino": "2026-06-30 23:59:59",
+      "motivo_baja": "UTILIZADOS",
+      "unidad_baja": "GTSSA000544",
       "unidad_destino": "",
       "usuario_registro_baja": 149704,
       "fecha_registro_baja": "2026-07-05 12:00:00",
@@ -256,25 +238,7 @@
       "fecha_baja": "2026-07-05",
       "datetime_inicio": "2026-06-01 00:00:00",
       "datetime_termino": "2026-06-30 23:59:59",
-      "motivo_baja": "SIN USO",
-      "unidad_baja": "GTSSA000544",
-      "unidad_destino": "",
-      "usuario_registro_baja": 149704,
-      "fecha_registro_baja": "2026-07-05 12:00:00",
-      "insumos": [
-        {
-          "clave": "080.889.2533.U",
-          "lote": "I2B1Z2E05",
-          "caducidad": "2027-10-21",
-          "cantidad": 0
-        }
-      ]
-    },
-    {
-      "fecha_baja": "2026-07-05",
-      "datetime_inicio": "2026-06-01 00:00:00",
-      "datetime_termino": "2026-06-30 23:59:59",
-      "motivo_baja": "SIN USO",
+      "motivo_baja": "UTILIZADOS",
       "unidad_baja": "GTSSA000556",
       "unidad_destino": "",
       "usuario_registro_baja": 149704,
@@ -284,7 +248,7 @@
           "clave": "080.889.2533.U",
           "lote": "I2B1Z2E05",
           "caducidad": "2027-10-21",
-          "cantidad": 0
+          "cantidad": 14
         }
       ]
     },
@@ -302,7 +266,7 @@
           "clave": "080.889.2533.U",
           "lote": "I2B1Z2E05",
           "caducidad": "2027-10-21",
-          "cantidad": 26
+          "cantidad": 20
         }
       ]
     },
@@ -320,7 +284,7 @@
           "clave": "080.889.2533.U",
           "lote": "I2B1Z2E05",
           "caducidad": "2027-10-21",
-          "cantidad": 9
+          "cantidad": 11
         }
       ]
     }

@@ -4,7 +4,7 @@
       "fecha_baja": "2026-11-05",
       "datetime_inicio": "2026-10-01 00:00:00",
       "datetime_termino": "2026-10-31 23:59:59",
-      "motivo_baja": "SIN USO",
+      "motivo_baja": "UTILIZADOS",
       "unidad_baja": "GTSSA000515",
       "unidad_destino": "",
       "usuario_registro_baja": 149704,
@@ -14,7 +14,7 @@
           "clave": "259000000022",
           "lote": "250014",
           "caducidad": "2027-03-01",
-          "cantidad": 0
+          "cantidad": 2
         }
       ]
     },
@@ -76,7 +76,7 @@
       "fecha_baja": "2026-11-05",
       "datetime_inicio": "2026-10-01 00:00:00",
       "datetime_termino": "2026-10-31 23:59:59",
-      "motivo_baja": "SIN USO",
+      "motivo_baja": "UTILIZADOS",
       "unidad_baja": "GTSSA000544",
       "unidad_destino": "",
       "usuario_registro_baja": 149704,
@@ -86,7 +86,7 @@
           "clave": "259000000022",
           "lote": "250014",
           "caducidad": "2027-03-01",
-          "cantidad": 0
+          "cantidad": 1
         }
       ]
     },
@@ -112,7 +112,7 @@
       "fecha_baja": "2026-11-05",
       "datetime_inicio": "2026-10-01 00:00:00",
       "datetime_termino": "2026-10-31 23:59:59",
-      "motivo_baja": "SIN USO",
+      "motivo_baja": "UTILIZADOS",
       "unidad_baja": "GTSSA000573",
       "unidad_destino": "",
       "usuario_registro_baja": 149704,
@@ -122,7 +122,7 @@
           "clave": "259000000022",
           "lote": "250014",
           "caducidad": "2027-03-01",
-          "cantidad": 0
+          "cantidad": 2
         }
       ]
     },
@@ -130,7 +130,7 @@
       "fecha_baja": "2026-11-05",
       "datetime_inicio": "2026-10-01 00:00:00",
       "datetime_termino": "2026-10-31 23:59:59",
-      "motivo_baja": "SIN USO",
+      "motivo_baja": "UTILIZADOS",
       "unidad_baja": "GTSSA000561",
       "unidad_destino": "",
       "usuario_registro_baja": 149704,
@@ -140,7 +140,7 @@
           "clave": "259000000022",
           "lote": "250014",
           "caducidad": "2027-03-01",
-          "cantidad": 0
+          "cantidad": 3
         }
       ]
     }
