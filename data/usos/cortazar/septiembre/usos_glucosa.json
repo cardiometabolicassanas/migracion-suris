@@ -430,25 +430,7 @@
           "clave": "080.889.2533.U",
           "lote": "557261304",
           "caducidad": "2028-02-29",
-          "cantidad": 40
-        }
-      ]
-    },
-    {
-      "fecha_baja": "2026-10-05",
-      "datetime_inicio": "2026-09-01 00:00:00",
-      "datetime_termino": "2026-09-30 23:59:59",
-      "motivo_baja": "DESPERDICIO",
-      "unidad_baja": "GTSSA017006",
-      "unidad_destino": "",
-      "usuario_registro_baja": 51010,
-      "fecha_registro_baja": "2026-10-05 12:00:00",
-      "insumos": [
-        {
-          "clave": "080.889.2533.U",
-          "lote": "557261304",
-          "caducidad": "2028-02-29",
-          "cantidad": 1
+          "cantidad": 140
         }
       ]
     }
