@@ -328,7 +328,7 @@
       "fecha_baja": "2026-11-05",
       "datetime_inicio": "2026-10-01 00:00:00",
       "datetime_termino": "2026-10-31 23:59:59",
-      "motivo_baja": "SIN USO",
+      "motivo_baja": "UTILIZADOS",
       "unidad_baja": "GTSSA005876",
       "unidad_destino": "",
       "usuario_registro_baja": 51010,
