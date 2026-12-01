@@ -16,7 +16,7 @@
           "cantidad": 25
         }
       ]
-    }, 
+    },
     {
       "fecha_baja": "2026-01-16",
       "motivo_baja": "DISTRIBUCIÓN",
@@ -33,7 +33,7 @@
           "cantidad": 25
         }
       ]
-    }, 
+    },
     {
       "fecha_baja": "2026-01-16",
       "motivo_baja": "DISTRIBUCIÓN",
@@ -50,12 +50,12 @@
           "cantidad": 25
         }
       ]
-    }, 
+    },
     {
       "fecha_baja": "2026-01-16",
       "motivo_baja": "DISTRIBUCIÓN",
       "unidad_baja": "GTSSA005741",
-      "unidad_destino": "GTSSA004405",
+      "unidad_destino": "GTSSA004505",
       "documento_declarante": "",
       "usuario_registro_baja": 51010,
       "fecha_registro_baja": "2026-01-16 15:00:00",
@@ -67,7 +67,7 @@
           "cantidad": 25
         }
       ]
-    }, 
+    },
     {
       "fecha_baja": "2026-01-16",
       "motivo_baja": "DISTRIBUCIÓN",
@@ -84,7 +84,7 @@
           "cantidad": 25
         }
       ]
-    }, 
+    },
     {
       "fecha_baja": "2026-01-16",
       "motivo_baja": "DISTRIBUCIÓN",
@@ -101,7 +101,7 @@
           "cantidad": 25
         }
       ]
-    }, 
+    },
     {
       "fecha_baja": "2026-01-16",
       "motivo_baja": "DISTRIBUCIÓN",
@@ -118,7 +118,7 @@
           "cantidad": 25
         }
       ]
-    }, 
+    },
     {
       "fecha_baja": "2026-01-16",
       "motivo_baja": "DISTRIBUCIÓN",
@@ -135,7 +135,7 @@
           "cantidad": 25
         }
       ]
-    }, 
+    },
     {
       "fecha_baja": "2026-01-16",
       "motivo_baja": "DISTRIBUCIÓN",
@@ -152,7 +152,7 @@
           "cantidad": 50
         }
       ]
-    }, 
+    },
     {
       "fecha_baja": "2026-01-16",
       "motivo_baja": "DISTRIBUCIÓN",
@@ -169,7 +169,7 @@
           "cantidad": 25
         }
       ]
-    }, 
+    },
     {
       "fecha_baja": "2026-01-16",
       "motivo_baja": "DISTRIBUCIÓN",
