@@ -58,7 +58,7 @@
       "fecha_baja": "2026-06-05",
       "datetime_inicio": "2026-05-01 00:00:00",
       "datetime_termino": "2026-05-31 23:59:59",
-      "motivo_baja": "UTILIZADOS",
+      "motivo_baja": "SIN USO",
       "unidad_baja": "GTSSA000626",
       "unidad_destino": "",
       "usuario_registro_baja": 179273,
@@ -68,7 +68,7 @@
           "clave": "080.889.2632",
           "lote": "2602098",
           "caducidad": "2027-05-31",
-          "cantidad": 50
+          "cantidad": 0
         }
       ]
     },
