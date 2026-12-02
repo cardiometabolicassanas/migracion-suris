@@ -7,7 +7,7 @@
       "motivo_baja": "UTILIZADOS",
       "unidad_baja": "GTSSA005741",
       "unidad_destino": "",
-      "usuario_registro_baja": 51010,
+      "usuario_registro_baja": 0,
       "fecha_registro_baja": "2026-09-05 12:00:00",
       "insumos": [
         {
@@ -25,7 +25,7 @@
       "motivo_baja": "UTILIZADOS",
       "unidad_baja": "GTSSA004476",
       "unidad_destino": "",
-      "usuario_registro_baja": 51010,
+      "usuario_registro_baja": 0,
       "fecha_registro_baja": "2026-09-05 12:00:00",
       "insumos": [
         {
@@ -43,7 +43,7 @@
       "motivo_baja": "UTILIZADOS",
       "unidad_baja": "GTSSA004481",
       "unidad_destino": "",
-      "usuario_registro_baja": 51010,
+      "usuario_registro_baja": 0,
       "fecha_registro_baja": "2026-09-05 12:00:00",
       "insumos": [
         {
@@ -65,7 +65,7 @@
       "otra_dependencia": null,
       "folio_nota_recepcion": null,
       "enlace_nota_recepcion": null,
-      "usuario_registro_baja": 51010,
+      "usuario_registro_baja": 0,
       "fecha_registro_baja": "2026-09-05 12:00:00",
       "insumos": [
         {
@@ -83,7 +83,7 @@
       "motivo_baja": "UTILIZADOS",
       "unidad_baja": "GTSSA004493",
       "unidad_destino": "",
-      "usuario_registro_baja": 51010,
+      "usuario_registro_baja": 0,
       "fecha_registro_baja": "2026-09-05 12:00:00",
       "insumos": [
         {
@@ -101,7 +101,7 @@
       "motivo_baja": "SIN USO",
       "unidad_baja": "GTSSA004505",
       "unidad_destino": "",
-      "usuario_registro_baja": 51010,
+      "usuario_registro_baja": 0,
       "fecha_registro_baja": "2026-09-05 12:00:00",
       "insumos": [
         {
@@ -119,7 +119,7 @@
       "motivo_baja": "UTILIZADOS",
       "unidad_baja": "GTSSA004510",
       "unidad_destino": "",
-      "usuario_registro_baja": 51010,
+      "usuario_registro_baja": 0,
       "fecha_registro_baja": "2026-09-05 12:00:00",
       "insumos": [
         {
@@ -137,7 +137,7 @@
       "motivo_baja": "SIN USO",
       "unidad_baja": "GTSSA004522",
       "unidad_destino": "",
-      "usuario_registro_baja": 51010,
+      "usuario_registro_baja": 0,
       "fecha_registro_baja": "2026-09-05 12:00:00",
       "insumos": [
         {
@@ -155,7 +155,7 @@
       "motivo_baja": "SIN USO",
       "unidad_baja": "GTSSA004534",
       "unidad_destino": "",
-      "usuario_registro_baja": 51010,
+      "usuario_registro_baja": 0,
       "fecha_registro_baja": "2026-09-05 12:00:00",
       "insumos": [
         {
@@ -173,7 +173,7 @@
       "motivo_baja": "UTILIZADOS",
       "unidad_baja": "GTSSA004546",
       "unidad_destino": "",
-      "usuario_registro_baja": 51010,
+      "usuario_registro_baja": 0,
       "fecha_registro_baja": "2026-09-05 12:00:00",
       "insumos": [
         {
@@ -191,7 +191,7 @@
       "motivo_baja": "UTILIZADOS",
       "unidad_baja": "GTSSA004551",
       "unidad_destino": "",
-      "usuario_registro_baja": 51010,
+      "usuario_registro_baja": 0,
       "fecha_registro_baja": "2026-09-05 12:00:00",
       "insumos": [
         {
@@ -209,7 +209,7 @@
       "motivo_baja": "UTILIZADOS",
       "unidad_baja": "GTSSA004563",
       "unidad_destino": "",
-      "usuario_registro_baja": 51010,
+      "usuario_registro_baja": 0,
       "fecha_registro_baja": "2026-09-05 12:00:00",
       "insumos": [
         {
@@ -227,7 +227,7 @@
       "motivo_baja": "SIN USO",
       "unidad_baja": "GTSSA004575",
       "unidad_destino": "",
-      "usuario_registro_baja": 51010,
+      "usuario_registro_baja": 0,
       "fecha_registro_baja": "2026-09-05 12:00:00",
       "insumos": [
         {

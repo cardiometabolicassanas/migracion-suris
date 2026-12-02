@@ -12,21 +12,21 @@ try {
     $database = new Database($config);
     $db = $database->getConnection();
 
-    // $datos = JsonReader::read(__DIR__ . "/data/inventario_jurisdiccion/glucosa.json");
+    // $datos = JsonReader::read(__DIR__ . "/data/inventario_jurisdiccion/microalbuminuria.json");
     // $importer = new InventarioJurisdiccionImporter($db);
     // $cantidades = $importer->importar($datos);
 
-    // $datos = JsonReader::read(__DIR__ . "/data/distribuciones_jurisdiccion_municipios/tarimoro/distribucion_glucosa.json");
+    // $datos = JsonReader::read(__DIR__ . "/data/distribuciones_jurisdiccion_municipios/villagran/distribucion_microalbuminuria.json");
     // $importer = new DistribucionImporter($db);
     // $cantidades = $importer->importar($datos);
 
-    // $datos = JsonReader::read(__DIR__ . "/data/distribuciones_municipios_unidades/tarimoro/distribucion_glucosa.json");
-    // $importer = new DistribucionImporter($db);
-    // $cantidades = $importer->importar($datos);
-
-    $datos = JsonReader::read(__DIR__ . "/data/usos/tarimoro/octubre/usos_glucosa.json");
-    $importer = new UsoImporter($db);
+    $datos = JsonReader::read(__DIR__ . "/data/distribuciones_municipios_unidades/comonfort/distribucion_lipidos.json");
+    $importer = new DistribucionImporter($db);
     $cantidades = $importer->importar($datos);
+
+    // $datos = JsonReader::read(__DIR__ . "/data/usos/tarimoro/octubre/usos_glucosa.json");
+    // $importer = new UsoImporter($db);
+    // $cantidades = $importer->importar($datos);
 
     echo "Importación completada correctamente." . PHP_EOL;
     echo "Insertados: {$cantidades["insertados"]}"  . PHP_EOL;
