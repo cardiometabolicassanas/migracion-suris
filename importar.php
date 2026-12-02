@@ -12,19 +12,19 @@ try {
     $database = new Database($config);
     $db = $database->getConnection();
 
-    // $datos = JsonReader::read(__DIR__ . "/data/inventario_jurisdiccion/microalbuminuria.json");
+    // $datos = JsonReader::read(__DIR__ . "/data/inventario_jurisdiccion/glucosa.json");
     // $importer = new InventarioJurisdiccionImporter($db);
     // $cantidades = $importer->importar($datos);
 
-    // $datos = JsonReader::read(__DIR__ . "/data/distribuciones_jurisdiccion_municipios/celaya/distribucion_microalbuminuria.json");
+    // $datos = JsonReader::read(__DIR__ . "/data/distribuciones_jurisdiccion_municipios/tarimoro/distribucion_glucosa.json");
     // $importer = new DistribucionImporter($db);
     // $cantidades = $importer->importar($datos);
 
-    // $datos = JsonReader::read(__DIR__ . "/data/distribuciones_municipios_unidades/celaya/distribucion_microalbuminuria.json");
+    // $datos = JsonReader::read(__DIR__ . "/data/distribuciones_municipios_unidades/tarimoro/distribucion_glucosa.json");
     // $importer = new DistribucionImporter($db);
     // $cantidades = $importer->importar($datos);
 
-    $datos = JsonReader::read(__DIR__ . "/data/usos/celaya/septiembre/usos_microalbuminuria.json");
+    $datos = JsonReader::read(__DIR__ . "/data/usos/tarimoro/octubre/usos_glucosa.json");
     $importer = new UsoImporter($db);
     $cantidades = $importer->importar($datos);
 

@@ -184,7 +184,7 @@
       "fecha_baja": "2026-09-05",
       "datetime_inicio": "2026-08-01 00:00:00",
       "datetime_termino": "2026-08-31 23:59:59",
-      "motivo_baja": "UTILIZADOS",
+      "motivo_baja": "SIN USO",
       "unidad_baja": "GTSSA004551",
       "unidad_destino": "",
       "usuario_registro_baja": 51010,
@@ -194,7 +194,7 @@
           "clave": "080.889.2533.U",
           "lote": "I2ZIZ2E05",
           "caducidad": "2027-10-19",
-          "cantidad": 70
+          "cantidad": 0
         }
       ]
     },

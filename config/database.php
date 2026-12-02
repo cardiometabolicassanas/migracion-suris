@@ -2,7 +2,7 @@
 
 return [
     "host" => "localhost",
-    "dbname" => "pruebas_migraciones_6",
+    "dbname" => "test_new_script",
     "username" => "root",
     "password" => "",
     "charset" => "utf8mb4"
