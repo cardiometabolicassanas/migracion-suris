@@ -94,7 +94,7 @@
       "fecha_baja": "2026-08-05",
       "datetime_inicio": "2026-07-01 00:00:00",
       "datetime_termino": "2026-07-31 23:59:59",
-      "motivo_baja": "UTILIZADOS",
+      "motivo_baja": "SIN USO",
       "unidad_baja": "GTSSA001174",
       "unidad_destino": "",
       "usuario_registro_baja": 193652,
@@ -104,7 +104,7 @@
           "clave": "531.048.0297.PP",
           "lote": "250520T",
           "caducidad": "2027-04-30",
-          "cantidad": 45
+          "cantidad": 0
         }
       ]
     },
@@ -159,6 +159,24 @@
           "lote": "250520T",
           "caducidad": "2027-04-30",
           "cantidad": 25
+        }
+      ]
+    },
+    {
+      "fecha_baja": "2026-08-05",
+      "datetime_inicio": "2026-07-01 00:00:00",
+      "datetime_termino": "2026-07-31 23:59:59",
+      "motivo_baja": "UTILIZADOS",
+      "unidad_baja": "GTSSA001174",
+      "unidad_destino": "",
+      "usuario_registro_baja": 193652,
+      "fecha_registro_baja": "2026-08-05 12:00:00",
+      "insumos": [
+        {
+          "clave": "531.048.0297.PP",
+          "lote": "250906T",
+          "caducidad": "2027-04-08",
+          "cantidad": 45
         }
       ]
     }
